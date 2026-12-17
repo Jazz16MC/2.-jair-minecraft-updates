@@ -6,8 +6,10 @@
   "latestVersion": "60.5.5",
   "updateProtocol": 1,
   "downloadsPublished": true,
-  "downloadUrl": "https://github.com/Jazz16MC/2.-jair-minecraft-updates/raw/refs/heads/main/JAIR_Minecraft_V60.5.3_Skin_Compatibility.html",
+  "downloadUrl": "https://github.com/user-attachments/files/36506691/JAIR_Minecraft_Launcher_V2.4_Skin_Layers_Fix.1.zip",
   "gameFile": "JAIR_Minecraft_V60.5.3_Skin_Compatibility.html",
-  "releaseNotes": "Huidige versie: skin-lagen en skin-compatibiliteit verbeterd. De launcher controleert automatisch op nieuwere versies.",
-  "releasesPage": "https://github.com/Jazz16MC/2.-jair-minecraft-updates"
+  "releaseNotes": "JAÏR Minecraft Launcher V2.4: skin-lagen en skin-compatibiliteit verbeterd. Download het volledige ZIP-bestand en pak het uit over je bestaande installatie om launcher en game bij te werken.",
+  "releasesPage": "https://github.com/Jazz16MC/2.-jair-minecraft-updates",
+  "releaseTag": "v2.4.0",
+  "releasePage": "https://github.com/Jazz16MC/2.-jair-minecraft-updates/releases/tag/v2.4.0"
 }
