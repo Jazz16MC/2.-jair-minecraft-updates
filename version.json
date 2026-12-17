@@ -1,10 +1,13 @@
 {
   "product": "JAÏR Minecraft",
   "channel": "stable",
-  "launcherVersion": "2.4",
-  "gameVersion": "60.5.3",
+  "launcherVersion": "2.5",
+  "gameVersion": "60.5.5",
+  "latestVersion": "60.5.5",
   "updateProtocol": 1,
-  "downloadsPublished": false,
-  "releasesPage": "https://github.com/Jazz16MC/2.-jair-minecraft-updates/releases",
-  "note": "Initial update manifest. Set downloadsPublished to true and add download URLs after the first launcher/game release assets are uploaded."
+  "downloadsPublished": true,
+  "downloadUrl": "https://github.com/Jazz16MC/2.-jair-minecraft-updates/raw/refs/heads/main/JAIR_Minecraft_V60.5.3_Skin_Compatibility.html",
+  "gameFile": "JAIR_Minecraft_V60.5.3_Skin_Compatibility.html",
+  "releaseNotes": "Huidige versie: skin-lagen en skin-compatibiliteit verbeterd. De launcher controleert automatisch op nieuwere versies.",
+  "releasesPage": "https://github.com/Jazz16MC/2.-jair-minecraft-updates"
 }
