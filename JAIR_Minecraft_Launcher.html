@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171a1d">
+<title>JAÏR Minecraft Launcher</title>
+<style>
+:root{--bg:#111417;--panel:#1c2226;--panel2:#242c31;--line:#364148;--text:#f4f6f7;--muted:#a9b3b9;--green:#57b846;--green2:#79d35f;--gold:#e4bd53;--red:#e07869;--shadow:0 18px 50px #0007}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:radial-gradient(ellipse at 70% 8%,#26363a 0,#151b1f 48%,#101315 100%);color:var(--text);font:15px/1.45 "Segoe UI",Arial,sans-serif;overflow:hidden}
+button,input{font:inherit}button{cursor:pointer;color:inherit}.app{height:100%;display:grid;grid-template-columns:235px 1fr;grid-template-rows:66px 1fr;max-width:1600px;margin:auto;background:#111417d9;border-left:1px solid #ffffff0a;border-right:1px solid #ffffff0a}
+.topbar{grid-column:1/3;display:flex;align-items:center;justify-content:space-between;padding:0 25px;background:#171c20;border-bottom:1px solid var(--line);box-shadow:0 5px 22px #0004;z-index:2}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.11em}.brandmark{width:34px;height:34px;position:relative;background:#4f9d3e;box-shadow:inset -7px -7px #28622d,inset 5px 5px #8bd76b;image-rendering:pixelated}.brandmark:before{content:"";position:absolute;left:8px;top:8px;width:7px;height:7px;background:#183c20;box-shadow:12px 0 #183c20,0 11px #d4efad,12px 11px #d4efad}.brand small{display:block;color:#9daab0;font-size:9px;letter-spacing:.24em;margin-top:1px}.top-right{display:flex;align-items:center;gap:16px;color:var(--muted);font-size:13px}.online-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#71d45a;box-shadow:0 0 12px #71d45a;margin-right:7px}.profile{display:flex;align-items:center;gap:9px;padding-left:17px;border-left:1px solid var(--line);color:white;font-weight:650}.avatar{width:30px;height:30px;display:grid;place-items:center;background:linear-gradient(145deg,#d9b866,#82612d);color:#1b1a14;border:2px solid #f1d788;font-weight:900}
+.sidebar{grid-row:2;background:#181e22;border-right:1px solid var(--line);padding:24px 13px 15px;display:flex;flex-direction:column;gap:7px}.nav-label{font-size:10px;font-weight:800;letter-spacing:.18em;color:#718087;padding:8px 13px 5px}.nav{border:0;background:transparent;text-align:left;padding:12px 13px;border-radius:6px;color:#aeb8bd;display:flex;align-items:center;gap:13px;transition:.15s}.nav:hover{background:#ffffff0b;color:white}.nav.active{background:#2b3d31;color:#f5fff1;box-shadow:inset 3px 0 var(--green2)}.nav .ico{width:19px;text-align:center;font-size:18px}.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding:17px 12px 3px;color:#829097;font-size:11px}.version-mini{color:#d7e3e7;font-weight:700;margin-bottom:4px}
+.main{grid-column:2;grid-row:2;overflow:auto;padding:28px clamp(22px,4vw,58px) 40px}.page{display:none;max-width:1100px;margin:0 auto;animation:fade .18s ease}.page.active{display:block}@keyframes fade{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}.eyebrow{font-size:11px;letter-spacing:.18em;font-weight:800;color:#9cb1a0;text-transform:uppercase}.page-title{font-size:28px;line-height:1.15;margin:6px 0 22px;font-weight:800;letter-spacing:-.025em}.hero{position:relative;overflow:hidden;min-height:320px;border:1px solid #647c694f;border-radius:9px;background:linear-gradient(105deg,#182a27 0%,#25413a 43%,#4c6542 100%);box-shadow:var(--shadow);display:flex;align-items:center;padding:38px 42px}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c1717d9 0%,#10201ca8 46%,transparent 100%);pointer-events:none}.hero-content{position:relative;z-index:1;max-width:560px}.edition{color:#c1e6a8;font-size:11px;letter-spacing:.2em;font-weight:800}.hero h1{font-size:clamp(35px,5vw,58px);letter-spacing:-.045em;line-height:.98;margin:13px 0 14px;text-shadow:0 4px 12px #0008}.hero p{color:#d4dfd9;max-width:460px;margin:0 0 25px;font-size:14px}.scene{position:absolute;inset:0;overflow:hidden;image-rendering:pixelated}.sun{position:absolute;width:76px;height:76px;background:#f1d77e;right:22%;top:43px;box-shadow:0 0 55px #f4dc8c7a}.mountain{position:absolute;bottom:75px;right:-20px;width:62%;height:220px;background:#315343;clip-path:polygon(0 100%,24% 25%,38% 59%,57% 0,100% 100%);opacity:.9}.mountain.back{right:25%;bottom:52px;width:65%;height:185px;background:#40664a;opacity:.72}.ground{position:absolute;bottom:0;right:0;width:100%;height:95px;background:#715f3d;box-shadow:inset 0 18px #3e8b3c}.ground:after{content:"";position:absolute;top:18px;left:0;right:0;height:18px;background:repeating-linear-gradient(90deg,#4ba543 0 48px,#3c9439 48px 96px)}.tree{position:absolute;bottom:80px;right:15%;width:26px;height:85px;background:#694b2d;box-shadow:0 0 0 0 #000}.tree:before{content:"";position:absolute;left:-42px;top:-43px;width:110px;height:64px;background:#286b37;box-shadow:inset -10px -8px #1e522d}.tree.two{right:7%;transform:scale(.72);transform-origin:bottom}.tree.three{right:36%;transform:scale(.6);transform-origin:bottom}.pixel-cloud{position:absolute;right:43%;top:34px;width:108px;height:20px;background:#eff6e8aa;box-shadow:18px -15px 0 -2px #eff6e8aa,42px 0 0 #eff6e8aa,58px -12px 0 -3px #eff6e8aa}
+.primary{border:0;border-radius:5px;background:linear-gradient(#72d45b,#4caa3c);color:#10210d;font-weight:900;letter-spacing:.04em;padding:13px 25px;min-width:170px;box-shadow:0 4px 0 #2e7427,0 9px 18px #0005;transition:.12s}.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}.primary:active{transform:translateY(2px);box-shadow:0 2px 0 #2e7427}.playrow{display:flex;align-items:center;gap:15px;flex-wrap:wrap}.subtext{font-size:11px;color:#c3d0c8}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.card{background:linear-gradient(145deg,#222a2e,#1b2125);border:1px solid var(--line);border-radius:7px;padding:17px 18px;min-height:112px}.card-label{font-size:10px;font-weight:800;letter-spacing:.16em;color:#8f9ea5;text-transform:uppercase}.card-value{font-size:18px;font-weight:800;margin-top:8px}.card-note{font-size:12px;color:var(--muted);margin-top:3px}.status-pill{display:inline-flex;align-items:center;gap:7px;background:#263d2b;border:1px solid #47744a;color:#c3f1b6;border-radius:99px;padding:5px 10px;font-size:11px;font-weight:800}.status-pill:before{content:"";width:6px;height:6px;border-radius:50%;background:#75d75f}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 11px}.section-head h2{font-size:16px;margin:0}.text-link{background:none;border:0;color:#a9d99b;font-size:12px;font-weight:750}.row-card{display:flex;align-items:center;justify-content:space-between;gap:15px;background:#1e2529;border:1px solid var(--line);padding:15px;border-radius:6px}.row-left{display:flex;align-items:center;gap:13px}.game-icon{width:42px;height:42px;background:#4c983d;display:grid;place-items:center;color:#142113;font-weight:900;font-size:18px;box-shadow:inset -5px -5px #2c632e,inset 4px 4px #87d46a}.row-title{font-weight:800}.row-description{font-size:12px;color:var(--muted)}.secondary{background:#303a40;border:1px solid #53616a;border-radius:5px;padding:9px 14px;font-weight:750}.secondary:hover{background:#3a474e}.danger{color:#ffd2c9}.note{font-size:12px;color:#99a7ae;line-height:1.6}.notice{border:1px solid #615435;background:#3a3322;color:#f2dda5;padding:13px 15px;border-radius:6px;font-size:12px;margin-top:15px}.field{display:grid;gap:7px;margin:15px 0}.field label{font-size:12px;font-weight:750;color:#c5d0d5}.field input,.field select{background:#111619;border:1px solid #46535a;color:white;padding:11px 12px;border-radius:4px;max-width:650px;outline:none}.field input:focus{border-color:#7acb67}.setting-row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}.setting-row:last-child{border-bottom:0}.switch{width:42px;height:23px;border:1px solid #56636a;background:#344047;border-radius:99px;position:relative}.switch:after{content:"";position:absolute;top:3px;left:3px;width:15px;height:15px;background:#bdc7cb;border-radius:50%;transition:.15s}.switch.on{background:#397d38;border-color:#68b85a}.switch.on:after{left:22px;background:#fff}.release{border-left:3px solid #67bb53;padding:3px 0 5px 16px;margin:20px 0}.release h3{margin:0 0 4px;font-size:16px}.release p{margin:0;color:var(--muted);font-size:13px}.toast{position:fixed;right:22px;bottom:20px;background:#242d32;border:1px solid #55636a;padding:12px 16px;border-radius:6px;box-shadow:var(--shadow);font-size:13px;display:none;z-index:5;max-width:min(420px,90vw)}.footer{margin-top:26px;color:#6f7b81;font-size:10px;text-align:center}
+
+.account-card{max-width:760px}.account-head{display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:18px}.account-avatar-large{width:58px;height:58px;display:grid;place-items:center;background:linear-gradient(145deg,#d9b866,#82612d);color:#1b1a14;border:3px solid #f1d788;font-size:26px;font-weight:900;overflow:hidden}.account-avatar-large img,.avatar img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated}.skin-preview-wrap{background:#161c20;border:1px solid var(--line);border-radius:6px;padding:13px;margin:12px 0}.skin-preview-label{font-size:10px;font-weight:800;letter-spacing:.16em;color:#9eabb0;text-transform:uppercase;margin-bottom:9px}.skin-preview{min-height:110px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:repeating-conic-gradient(#2c3539 0% 25%,#20282c 0% 50%) 50% / 18px 18px;border-radius:4px}.skin-preview img{max-width:160px;max-height:160px;image-rendering:pixelated;object-fit:contain}.skin-preview span{color:#9ba7ad;font-size:12px}.account-actions{margin-top:17px}.field input[type=file]{max-width:100%;width:100%}.field select{width:min(650px,100%)}
+@media(max-width:850px){.app{grid-template-columns:74px 1fr}.brand-text,.nav span:not(.ico),.nav-label,.side-bottom{display:none}.sidebar{align-items:center;padding:17px 8px}.nav{width:50px;justify-content:center;padding:12px 0}.nav .ico{font-size:20px}.main{padding:20px 16px}.hero{padding:25px;min-height:330px}.grid3{grid-template-columns:1fr}.topbar{padding:0 14px}.top-right .status-top{display:none}}
+@media(max-width:520px){.topbar{height:58px}.app{grid-template-rows:58px 1fr}.hero{min-height:360px}.hero:after{background:linear-gradient(90deg,#0c1717e8,#10201cbf 68%,#10201c55)}.scene{opacity:.65}.hero h1{font-size:38px}.row-card{align-items:flex-start;flex-direction:column}.primary{width:100%}.playrow{width:100%}.page-title{font-size:25px}}
+
+.first-run-overlay{position:fixed;inset:0;z-index:1000;display:none;place-items:center;padding:20px;background:rgba(5,8,10,.88);backdrop-filter:blur(8px)}
+.first-run-overlay.active{display:grid}.first-run-card{width:min(460px,100%);padding:28px;background:#20282c;border:1px solid #536168;border-top:4px solid #71c75a;border-radius:9px;box-shadow:0 24px 80px #000b}.first-run-card h2{margin:0 0 8px;font-size:25px}.first-run-card p{color:#b4c0c5;line-height:1.55}.first-run-card input{width:100%;padding:13px;border:1px solid #66757b;border-radius:5px;background:#11181c;color:#fff;font-size:16px;outline:none}.first-run-card input:focus{border-color:#78ca5c;box-shadow:0 0 0 2px #78ca5c33}.first-run-card button{margin-top:13px;width:100%;padding:13px;border:0;border-radius:5px;background:#5caa45;color:#fff;font-weight:800;letter-spacing:.04em;cursor:pointer}.first-run-card .tiny{font-size:11px;color:#89969c;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="topbar">
+  <div class="brand"><div class="brandmark"></div><div><div>JAÏR MINECRAFT</div><small>OFFICIAL COMMUNITY EDITION</small></div></div>
+  <div class="top-right"><span class="status-top"><i class="online-dot"></i>Launcher klaar</span><div class="profile"><div class="avatar" id="launcherAvatar">S</div><span id="launcherProfileName">Speler</span></div></div>
+ </header>
+ <aside class="sidebar">
+  <div class="nav-label">GAME</div>
+  <button class="nav active" data-page="play"><span class="ico">▶</span><span>Spelen</span></button>
+  <button class="nav" data-page="installations"><span class="ico">▦</span><span>Installaties</span></button>
+  <div class="nav-label" style="margin-top:18px">INFO</div>
+  <button class="nav" data-page="news"><span class="ico">▤</span><span>Nieuws</span></button>
+  <button class="nav" data-page="updates"><span class="ico">⟳</span><span>Updates</span></button>
+  <div class="nav-label" style="margin-top:18px">ACCOUNT</div>
+  <button class="nav" data-page="account"><span class="ico">☺</span><span>Mijn account</span></button>
+  <div class="nav-label" style="margin-top:18px">APP</div>
+  <button class="nav" data-page="settings"><span class="ico">⚙</span><span>Instellingen</span></button>
+  <div class="side-bottom"><div class="version-mini">LAUNCHER V2.4</div>JAÏR MINECRAFT<br>Een eigen wereld.</div>
+ </aside>
+ <main class="main">
+  <section class="page active" id="page-play">
+   <div class="eyebrow">Welkom bij JAÏR Minecraft</div>
+   <div class="page-title">Klaar om te spelen?</div>
+   <div class="hero">
+    <div class="scene"><div class="sun"></div><div class="pixel-cloud"></div><div class="mountain back"></div><div class="mountain"></div><div class="tree"></div><div class="tree two"></div><div class="tree three"></div><div class="ground"></div></div>
+    <div class="hero-content">
+     <div class="edition">JAÏR EDITION · BROWSER GAME</div>
+     <h1>MINECRAFT<br>JAÏR EDITION</h1>
+     <p>Jouw wereld. Jouw regels. Start je opgeslagen wereld of maak een nieuwe wereld in JAÏR Minecraft.</p>
+     <div class="playrow"><button class="primary" id="playNow">▶ &nbsp; SPELEN</button><span class="subtext">V60.5.5 · Skin Layers Fix</span></div>
+    </div>
+   </div>
+   <div class="grid3">
+    <div class="card"><div class="card-label">Gameversie</div><div class="card-value">V60.5.5</div><div class="card-note">Skin Layers Fix</div></div>
+    <div class="card"><div class="card-label">Installatiestatus</div><div class="card-value"><span class="status-pill">Geïnstalleerd</span></div><div class="card-note">Gamebestand staat in deze launcher-map.</div></div>
+    <div class="card"><div class="card-label">Launcher</div><div class="card-value">V2.3</div><div class="card-note">JAÏR Minecraft Launcher</div></div>
+   </div>
+   <div class="section-head"><h2>Jouw installatie</h2><button class="text-link" data-goto="installations">BEKIJK INSTALLATIES →</button></div>
+   <div class="row-card"><div class="row-left"><div class="game-icon">J</div><div><div class="row-title">JAÏR Minecraft · V60.5.5</div><div class="row-description">Standaardinstallatie · lokale gamebestanden</div></div></div><button class="secondary" id="playAgain">Start game</button></div>
+  </section>
+  <section class="page" id="page-installations">
+   <div class="eyebrow">Gamebeheer</div><div class="page-title">Installaties</div>
+   <div class="row-card"><div class="row-left"><div class="game-icon">J</div><div><div class="row-title">JAÏR Minecraft</div><div class="row-description">V60.5.5 · Skin Layers Fix · meegeleverd met deze launcher</div></div></div><span class="status-pill">Geselecteerd</span></div>
+   <div class="section-head"><h2>Versiegegevens</h2></div>
+   <div class="grid3"><div class="card"><div class="card-label">Versie</div><div class="card-value">V60.5.5</div><div class="card-note">Huidige gamebuild</div></div><div class="card"><div class="card-label">Bestand</div><div class="card-value" style="font-size:13px;overflow-wrap:anywhere">JAIR_Minecraft_V60.5.3_Skin_Compatibility.html</div><div class="card-note">In de launcher-map</div></div><div class="card"><div class="card-label">Opslag</div><div class="card-value">Lokaal</div><div class="card-note">Werelden blijven in de browseropslag</div></div></div>
+   <div class="notice">De launcher start het meegeleverde HTML-gamebestand. Dit is nog geen officiële Minecraft Java-installatie of Fabric/NeoForge-mod.</div>
+   <div style="margin-top:18px"><button class="primary" id="playInstall">▶ &nbsp; DEZE INSTALLATIE STARTEN</button></div>
+  </section>
+  <section class="page" id="page-news">
+   <div class="eyebrow">Updates uit de wereld</div><div class="page-title">Nieuws & wijzigingen</div>
+   <div class="card"><div class="card-label">Huidige release</div><div class="card-value">JAÏR Minecraft V60.5.5 — Skin Layers Fix</div><div class="card-note">Meegeleverde gameversie</div>
+    <div class="release"><h3>Gamebestand toegevoegd</h3><p>De launcher bevat de V60.5.5 HTML-game als lokale installatie.</p></div>
+    <div class="release"><h3>Launcherinterface</h3><p>Startscherm, installatiescherm, nieuws, instellingen en updatecontrole.</p></div>
+    <div class="release"><h3>Volgende stap</h3><p>Een centrale updatebron koppelen zodat andere spelers nieuwe gameversies kunnen ophalen.</p></div>
+   </div>
+  </section>
+  <section class="page" id="page-updates">
+   <div class="eyebrow">Versiebeheer</div><div class="page-title">Updates</div>
+   <div class="card"><div class="card-label">Geïnstalleerde versie</div><div class="card-value">JAÏR Minecraft V60.5.5</div><div class="card-note">Je speelt momenteel de versie die met deze launcher is meegeleverd.</div>
+    <div class="section-head"><h2>Controleren op updates</h2></div>
+    <p class="note">Je kunt een online update-manifest koppelen zodra er een openbare JAÏR Minecraft-updatepagina is. Die updatepagina is nog niet ingesteld, dus deze launcher kan op dit moment nog geen updates van internet ophalen.</p>
+    <div class="field"><label for="manifestUrl">Online manifest-URL (optioneel)</label><input id="manifestUrl" type="url" placeholder="https://.../updates.json"></div>
+    <div class="playrow"><button class="primary" id="checkUpdates">⟳ &nbsp; CONTROLEREN</button><button class="secondary" id="saveManifest">URL OPSLAAN</button></div>
+    <div id="updateStatus" class="notice" style="margin-top:18px">Updatebron niet gekoppeld. De huidige game blijft gewoon speelbaar.</div>
+   </div>
+   <div class="notice">Let op: de updatecontrole kan een nieuwe versie herkennen en de downloadpagina openen. Automatisch bestanden vervangen is nog niet geactiveerd.</div>
+  </section>
+
+  <section class="page" id="page-account">
+   <div class="eyebrow">Jouw speler</div><div class="page-title">Mijn account</div>
+   <div class="card account-card">
+    <div class="account-head"><div class="account-avatar-large" id="accountAvatarLarge">J</div><div><div class="row-title">Spelerprofiel</div><div class="row-description">Deze gegevens worden meegestuurd wanneer je de game start.</div></div></div>
+    <div class="field"><label for="launcherUsername">Gebruikersnaam (maximaal 16 tekens)</label><input id="launcherUsername" maxlength="16" autocomplete="off" placeholder="Kies je spelersnaam"></div>
+    <div class="field"><label for="launcherAvatarFile">Profielfoto</label><input id="launcherAvatarFile" type="file" accept="image/png,image/jpeg,image/webp"><div class="note">Je profielfoto wordt gedeeld met de game en blijft bewaard als je de launcher opnieuw opent.</div><button class="secondary" id="launcherRemoveAvatar" type="button" style="margin-top:8px">Profielfoto verwijderen</button></div>
+    <div class="field"><label for="launcherSkinModel">Skinmodel</label><select id="launcherSkinModel"><option value="classic">Classic / Steve — armen van 4 pixels</option><option value="slim">Slim / Alex — armen van 3 pixels</option></select><div class="note">Kies het model dat bij de PNG hoort. De skin-PNG zelf bevat deze instelling niet.</div></div>
+    <div class="field"><label for="launcherSkinFile">Minecraft-skin (PNG)</label><input id="launcherSkinFile" type="file" accept="image/png,.png"><div class="note">Ondersteunt normale 64×64-skins, klassieke 64×32-skins en grotere PNG's met dezelfde verhoudingen (zoals 128×128).</div></div>
+    <div class="skin-preview-wrap"><div class="skin-preview-label">Skinvoorbeeld</div><div class="skin-preview" id="launcherSkinPreview"><span>Geen aangepaste skin · standaard Steve</span></div><div class="note" id="launcherSkinInfo">Nog geen eigen skin gekozen.</div></div>
+    <div class="playrow account-actions"><button class="primary" id="launcherSaveAccount">ACCOUNT OPSLAAN</button><button class="secondary" id="launcherRemoveSkin">Skin verwijderen</button></div>
+    <div class="notice">Je gebruikersnaam en skin worden op deze computer bewaard en bij het starten aan JAÏR Minecraft doorgegeven. Dit is een lokaal spelprofiel, geen Microsoft-account.</div>
+   </div>
+  </section>
+  <section class="page" id="page-settings">
+   <div class="eyebrow">Launcher aanpassen</div><div class="page-title">Instellingen</div>
+   <div class="card">
+    <div class="setting-row"><div><div class="row-title">Bevestiging vóór spelstart</div><div class="row-description">Vraag eerst of je JAÏR Minecraft wilt openen.</div></div><button class="switch on" id="appModeToggle" aria-label="Bevestiging aan/uit"></button></div>
+    <div class="setting-row"><div><div class="row-title">Gamevenster</div><div class="row-description">De game wordt in een apart venster geopend.</div></div><span class="status-pill">Apart venster</span></div>
+    <div class="setting-row"><div><div class="row-title">Gamebestanden</div><div class="row-description">Laat het HTML-bestand in dezelfde map als de launcher staan.</div></div><button class="secondary" id="showFiles">Bestandsinfo</button></div>
+   </div>
+   <div class="notice">Deze launcher is een eigen JAÏR-interface. De game zelf gebruikt nog de browser-engine van Edge of Chrome om de 3D-wereld weer te geven.</div>
+  </section>
+  <div class="footer">JAÏR MINECRAFT LAUNCHER V2.4 · NIET OFFICIEEL VERBONDEN AAN MOJANG OF MICROSOFT</div>
+ </main>
+</div>
+<div class="first-run-overlay" id="firstRunOverlay" role="dialog" aria-modal="true" aria-labelledby="firstRunTitle">
+ <form class="first-run-card" id="firstRunForm">
+  <div class="eyebrow">EERSTE KEER OPSTARTEN</div>
+  <h2 id="firstRunTitle">Welkom bij JAÏR Minecraft</h2>
+  <p>Kies eerst je eigen spelersnaam. Deze naam wordt gebruikt in de launcher én in de game. Je kunt hem later op beide plekken aanpassen.</p>
+  <input id="firstRunUsername" maxlength="16" autocomplete="nickname" placeholder="Bijvoorbeeld Fedde" required>
+  <button type="submit">ACCOUNT AANMAKEN</button>
+  <div class="tiny">Maximaal 16 tekens. Dit is een lokaal spelprofiel, geen Microsoft-account.</div>
+ </form>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const GAME_FILE='JAIR_Minecraft_V60.5.3_Skin_Compatibility.html';
+const CURRENT_GAME_VERSION='60.5.5';
+const $=id=>document.getElementById(id);
+const PROFILE_KEY='JAIR_LAUNCHER_PLAYER_PROFILE_V1';
+const emptyProfile={username:'',avatarDataUrl:'',avatarDataUrlSet:false,skinDataUrl:'',skinFileName:'',skinModel:'classic',customSkinEnabled:false};
+const readLauncherProfile=()=>{try{return {...emptyProfile,...JSON.parse(localStorage.getItem(PROFILE_KEY)||'{}')}}catch(_){return {...emptyProfile}}};
+let launcherProfile=readLauncherProfile();
+if(launcherProfile.username.trim().toUpperCase()==='JAÏR')launcherProfile.username=''; // Old default is not a personal account: ask the player to choose.
+let pendingSkin=null;
+let pendingAvatar=null;
+let gameWindow=null;
+function saveLauncherProfile(){
+ localStorage.setItem(PROFILE_KEY,JSON.stringify(launcherProfile));
+ if(gameWindow&&!gameWindow.closed){try{gameWindow.postMessage({type:'jair-profile-set',profile:launcherProfile},'*')}catch(_){}}
+}
+window.addEventListener('message',event=>{
+ if(!gameWindow||event.source!==gameWindow||!event.data||event.data.type!=='jair-profile-update')return;
+ const incoming=event.data.profile||{};
+ if(typeof incoming.username==='string'){const name=incoming.username.trim().slice(0,16);if(name)launcherProfile.username=name;}
+ if(typeof incoming.avatarDataUrl==='string'){launcherProfile.avatarDataUrl=incoming.avatarDataUrl;launcherProfile.avatarDataUrlSet=true;}
+ try{localStorage.setItem(PROFILE_KEY,JSON.stringify(launcherProfile));renderLauncherProfile();toast('Accountprofiel vanuit de game bijgewerkt.')}catch(_){toast('Het profiel kon niet in de launcher worden opgeslagen.')}
+});
+function toast(message){const el=$('toast');el.textContent=message;el.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.display='none',4200)}
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const target=$('page-'+name);if(target)target.classList.add('active');document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===name));}
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.goto)));
+function encodeProfileBase64(value){const bytes=new TextEncoder().encode(value);let binary='';for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(binary)}
+function launchGame(){if(!launcherProfile.username){$('firstRunOverlay').classList.add('active');$('firstRunUsername').focus();return;}if(confirmLaunch&&!window.confirm('JAÏR Minecraft starten als '+launcherProfile.username+'?'))return;const target=new URL(GAME_FILE,location.href);target.searchParams.set('jairProfile',encodeProfileBase64(JSON.stringify(launcherProfile)));const w=window.open(target.href,'jair-minecraft-game','popup=yes,width=1440,height=900');if(!w){toast('Gamevenster geblokkeerd. Sta pop-ups toe voor deze launcher.');return;}gameWindow=w;toast('JAÏR Minecraft wordt gestart als '+launcherProfile.username+'…')}
+['playNow','playAgain','playInstall'].forEach(id=>$(id).addEventListener('click',launchGame));
+const toggle=$('appModeToggle');let confirmLaunch=localStorage.getItem('jairLauncherConfirmStart')!=='false';function drawToggle(){toggle.classList.toggle('on',confirmLaunch)}drawToggle();toggle.addEventListener('click',()=>{confirmLaunch=!confirmLaunch;localStorage.setItem('jairLauncherConfirmStart',String(confirmLaunch));drawToggle();toast('Voorkeur opgeslagen.')});
+function renderAvatarElement(id,name,dataUrl){
+ const el=$(id);el.replaceChildren();
+ if(dataUrl){const img=document.createElement('img');img.src=dataUrl;img.alt='Profielfoto';el.appendChild(img);}
+ else el.textContent=(name||'Speler').slice(0,1).toUpperCase();
+}
+function renderLauncherProfile(){
+ const name=launcherProfile.username||'Speler';
+ $('launcherUsername').value=name;
+ $('launcherSkinModel').value=launcherProfile.skinModel==='slim'?'slim':'classic';
+ $('launcherProfileName').textContent=name;
+ renderAvatarElement('launcherAvatar',name,launcherProfile.avatarDataUrl);
+ renderAvatarElement('accountAvatarLarge',name,launcherProfile.avatarDataUrl);
+ $('launcherSkinPreview').innerHTML='';
+ if(launcherProfile.customSkinEnabled&&launcherProfile.skinDataUrl){const img=document.createElement('img');img.src=launcherProfile.skinDataUrl;img.alt='Minecraft-skin';$('launcherSkinPreview').appendChild(img);$('launcherSkinInfo').textContent=(launcherProfile.skinFileName||'Eigen skin')+' · '+(launcherProfile.skinModel==='slim'?'Slim / Alex':'Classic / Steve');}
+ else{$('launcherSkinPreview').innerHTML='<span>Geen aangepaste skin · standaard Steve</span>';$('launcherSkinInfo').textContent='Nog geen eigen skin gekozen.';}
+}
+
+function mirrorSkinIsland(ctx,sx,sy,dx,dy){const temp=document.createElement('canvas');temp.width=16;temp.height=16;temp.getContext('2d').drawImage(ctx.canvas,sx,sy,16,16,0,0,16,16);ctx.save();ctx.translate(dx+16,dy);ctx.scale(-1,1);ctx.drawImage(temp,0,0);ctx.restore();}
+async function normalizeSkinFile(file){
+ if(!file||(!file.type.includes('png')&&!file.name.toLowerCase().endsWith('.png')))throw new Error('Kies een PNG-bestand.');
+ const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(new Error('PNG kon niet worden gelezen.'));reader.readAsDataURL(file)});
+ const img=new Image();await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error('Deze afbeelding kan niet worden geopend.'));img.src=data});
+ const scale=img.naturalWidth/64;const ratio=img.naturalHeight/scale;
+ if(!Number.isInteger(scale)||scale<1||![32,64].includes(ratio)||img.naturalHeight!==ratio*scale)throw new Error('Gebruik een Minecraft-skin van 64×64, 64×32 of een grotere PNG met dezelfde verhouding (bijvoorbeeld 128×128).');
+ const canvas=document.createElement('canvas');canvas.width=64;canvas.height=64;const ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;
+ if(ratio===64){ctx.drawImage(img,0,0,64,64)}else{ctx.drawImage(img,0,0,64,32);mirrorSkinIsland(ctx,40,16,32,48);mirrorSkinIsland(ctx,0,16,16,48)}
+ return canvas.toDataURL('image/png');
+}
+async function normalizeAvatarFile(file){
+ if(!file||!/^image\/(png|jpeg|webp)$/.test(file.type))throw new Error('Kies een PNG-, JPG- of WebP-afbeelding.');
+ const source=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(new Error('Profielfoto kon niet worden gelezen.'));reader.readAsDataURL(file)});
+ const img=new Image();await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error('Deze afbeelding kan niet worden geopend.'));img.src=source});
+ const side=Math.min(img.naturalWidth,img.naturalHeight);if(!side)throw new Error('Deze afbeelding heeft geen geldige afmetingen.');
+ const canvas=document.createElement('canvas');canvas.width=128;canvas.height=128;const ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=true;
+ ctx.drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,0,0,128,128);
+ const webp=canvas.toDataURL('image/webp',0.84);return webp.startsWith('data:image/webp')?webp:canvas.toDataURL('image/png');
+}
+$('launcherAvatarFile').addEventListener('change',async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;try{pendingAvatar=await normalizeAvatarFile(file);renderAvatarElement('accountAvatarLarge',launcherProfile.username,pendingAvatar);renderAvatarElement('launcherAvatar',launcherProfile.username,pendingAvatar);toast('Profielfoto geladen. Klik op ACCOUNT OPSLAAN om hem te bewaren.')}catch(err){pendingAvatar=null;e.target.value='';toast(err.message)}});
+$('launcherRemoveAvatar').addEventListener('click',()=>{launcherProfile.avatarDataUrl='';launcherProfile.avatarDataUrlSet=true;pendingAvatar=null;try{saveLauncherProfile();$('launcherAvatarFile').value='';renderLauncherProfile();toast('Profielfoto verwijderd uit je account.')}catch(_){toast('Kon de profielfoto niet verwijderen.')}});
+$('launcherSkinFile').addEventListener('change',async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;try{pendingSkin=await normalizeSkinFile(file);const preview=document.createElement('img');preview.src=pendingSkin;preview.alt='Skinvoorbeeld';$('launcherSkinPreview').replaceChildren(preview);$('launcherSkinInfo').textContent=file.name+' · PNG genormaliseerd naar 64×64. Sla je account op om deze skin te gebruiken.';toast('Skin geladen. Kies het juiste model en sla op.')}catch(err){pendingSkin=null;e.target.value='';toast(err.message)}});
+$('launcherSaveAccount').addEventListener('click',()=>{const name=$('launcherUsername').value.trim();if(!name){toast('Vul eerst een spelersnaam in.');return}if(name.length>16){toast('De spelersnaam mag maximaal 16 tekens hebben.');return}launcherProfile.username=name;launcherProfile.skinModel=$('launcherSkinModel').value;if(pendingAvatar!==null){launcherProfile.avatarDataUrl=pendingAvatar;launcherProfile.avatarDataUrlSet=true;}if(pendingSkin){launcherProfile.skinDataUrl=pendingSkin;launcherProfile.skinFileName=$('launcherSkinFile').files[0]?.name||'skin.png';launcherProfile.customSkinEnabled=true}try{saveLauncherProfile();pendingSkin=null;pendingAvatar=null;$('launcherAvatarFile').value='';$('launcherSkinFile').value='';renderLauncherProfile();toast(gameWindow&&!gameWindow.closed?'Account en profielfoto opgeslagen en naar de open game gestuurd.':'Account en profielfoto opgeslagen. De volgende game-start gebruikt dit profiel.')}catch(err){toast('Opslaan mislukt: browseropslag is mogelijk vol.')}});
+$('launcherRemoveSkin').addEventListener('click',()=>{launcherProfile.skinDataUrl='';launcherProfile.skinFileName='';launcherProfile.customSkinEnabled=false;pendingSkin=null;try{saveLauncherProfile();$('launcherSkinFile').value='';renderLauncherProfile();toast('Eigen skin verwijderd. Standaard Steve wordt gebruikt.')}catch(_){toast('Kon de skininstelling niet opslaan.')}});
+renderLauncherProfile();
+const firstRunOverlay=$('firstRunOverlay');
+if(!launcherProfile.username){firstRunOverlay.classList.add('active');setTimeout(()=>$('firstRunUsername').focus(),80);}
+$('firstRunForm').addEventListener('submit',event=>{event.preventDefault();const name=$('firstRunUsername').value.trim();if(!name){$('firstRunUsername').focus();return;}if(name.length>16){toast('Gebruik maximaal 16 tekens.');return;}launcherProfile.username=name;try{saveLauncherProfile();firstRunOverlay.classList.remove('active');renderLauncherProfile();toast('Welkom, '+name+'! Je spelersprofiel is aangemaakt.');}catch(_){toast('Profiel opslaan is mislukt.');}});
+$('showFiles').addEventListener('click',()=>toast('Benodigd bestand: '+GAME_FILE+' — laat dit naast JAIR_Minecraft_Launcher.html staan.'));
+const urlInput=$('manifestUrl');urlInput.value=localStorage.getItem('jairLauncherManifestUrl')||'';
+$('saveManifest').addEventListener('click',()=>{localStorage.setItem('jairLauncherManifestUrl',urlInput.value.trim());toast('Update-URL opgeslagen op deze computer.')});
+function versionParts(v){return String(v||'0').replace(/^v/i,'').split('.').map(x=>parseInt(x,10)||0)}
+function compareVersions(a,b){const x=versionParts(a),y=versionParts(b);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)?1:-1}return 0}
+$('checkUpdates').addEventListener('click',async()=>{const url=(urlInput.value||'').trim();const status=$('updateStatus');if(!url){status.textContent='Updatebron niet gekoppeld. De huidige gameversie V'+CURRENT_GAME_VERSION+' is beschikbaar.';toast('Er is nog geen online updatebron ingesteld.');return}status.textContent='Er wordt gecontroleerd…';try{const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);const data=await response.json();const latest=data.latestVersion||data.version;if(!latest)throw new Error('Het manifest bevat geen latestVersion of version.');if(compareVersions(latest,CURRENT_GAME_VERSION)>0){status.innerHTML='Nieuwe versie gevonden: <strong>V'+String(latest).replace(/[<>"']/g,'')+'</strong>. '+(data.releaseNotes?String(data.releaseNotes).replace(/[<>]/g,''):'Er is een update beschikbaar.')+' ';if(data.downloadUrl){const a=document.createElement('a');a.href=data.downloadUrl;a.target='_blank';a.rel='noopener';a.textContent='Download nieuwe versie';a.style.color='#b9eca9';a.style.fontWeight='800';status.appendChild(a)}else status.append('Er staat nog geen downloadlink in het manifest.')}else{status.textContent='Je hebt de nieuwste gepubliceerde versie (V'+CURRENT_GAME_VERSION+').'} }catch(err){status.textContent='Updatecontrole mislukt: '+err.message+'. Controleer de manifest-URL en internetverbinding.'}});
+</script>
+</body>
+</html>
