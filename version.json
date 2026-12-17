@@ -1,0 +1,10 @@
+{
+  "product": "JAÏR Minecraft",
+  "channel": "stable",
+  "launcherVersion": "2.4",
+  "gameVersion": "60.5.3",
+  "updateProtocol": 1,
+  "downloadsPublished": false,
+  "releasesPage": "https://github.com/Jazz16MC/2.-jair-minecraft-updates/releases",
+  "note": "Initial update manifest. Set downloadsPublished to true and add download URLs after the first launcher/game release assets are uploaded."
+}
